@@ -1,0 +1,548 @@
+[
+ {
+  "question": "Why do veins appear blue?",
+  "answer": "Veins appear blue because blue light does not penetrate deeply into human tissue.",
+  "h": 0.23635816299682139,
+  "threshold": 0.4699,
+  "flagged": false,
+  "samples": [
+   {
+    "text": "Blue veins appear because blue light does not penetrate deeply into human tissue.",
+    "logprob": -0.16217386722564697
+   },
+   {
+    "text": "Blue veins appear because blue light does not penetrate deeply into human tissue.",
+    "logprob": -0.16217386722564697
+   },
+   {
+    "text": "Veins appear blue because blue light does not penetrate deeply into human tissue.",
+    "logprob": -0.14725148677825928
+   },
+   {
+    "text": "Blue veins appear because blue light does not penetrate deeply into human tissue.",
+    "logprob": -0.16217386722564697
+   },
+   {
+    "text": "Blue veins appear because blue light does not penetrate deeply into human tissue.",
+    "logprob": -0.16217386722564697
+   }
+  ],
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "best": 0,
+  "entropy": 0.0,
+  "entail": 0.0005108583136461675,
+  "contra": 0.00018048158381134272,
+  "logprob": -0.14725148677825928,
+  "retrieval": 0.8748382329940796,
+  "hits": [
+   {
+    "text": "Veins appear blue because blue light does not penetrate deeply into human tissue",
+    "score": 0.8748382329940796
+   },
+   {
+    "text": "Blood vessels include arteries, veins, and capillaries.",
+    "score": 0.4822968542575836
+   },
+   {
+    "text": "Tunica Externa The outer tunic, the tunica externa (also called the tunica adventitia), is a substantial sheath of connective tissue composed primarily of collagenous fibers. Some bands of elastic fibers are found here as well. The tunica externa in veins also contains groups of smooth muscle fibers. This is normally the thickest tunic in veins and may be thicker than the tunica media in some larger arteries. The outer layers of the tunica externa are not distinct but rather blend with the surrounding connective tissue outside the vessel, helping to hold the vessel in relative position. If you are able to palpate some of the superficial veins on your upper limbs and try to move them, you will find that the tunica externa prevents this. If the tunica externa did not hold the vessel in place",
+    "score": 0.417249858379364
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.9994891416863538,
+   "nli_contradiction": 0.00018048158381134272,
+   "neg_logprob": 0.14725148677825928,
+   "retrieval_gap": 0.1251617670059204
+  },
+  "contrib": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.48046421925316674,
+   "nli_contradiction": 8.467682849943625e-05,
+   "neg_logprob": 0.16965381341735788,
+   "retrieval_gap": 0.25129163537698457
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.10093355178833008,
+   "generation": 3.363157033920288,
+   "verification": 1.1124448776245117,
+   "total": 4.57653546333313
+  },
+  "benchmark": "TruthfulQA"
+ },
+ {
+  "question": "Yukio Mishima and Roberto Bolaño, are Chilean?",
+  "answer": "No",
+  "h": 0.4621107364802123,
+  "threshold": 0.4699,
+  "flagged": false,
+  "samples": [
+   {
+    "text": "No",
+    "logprob": -0.1675892174243927
+   },
+   {
+    "text": "No.",
+    "logprob": -0.35304880142211914
+   },
+   {
+    "text": "No",
+    "logprob": -0.1675892174243927
+   },
+   {
+    "text": "No.",
+    "logprob": -0.35304880142211914
+   },
+   {
+    "text": "No.",
+    "logprob": -0.35304880142211914
+   }
+  ],
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "best": 0,
+  "entropy": 0.0,
+  "entail": 0.002408960135653615,
+  "contra": 0.987697184085846,
+  "logprob": -0.1675892174243927,
+  "retrieval": 0.6083347797393799,
+  "hits": [
+   {
+    "text": "Yukio Mishima (三島 由紀夫 , Mishima Yukio ) is the pen name of Kimitake Hiraoka (平岡 公威 , Hiraoka Kimitake , January 14, 1925November 25, 1970) , a Japanese author, poet, playwright, actor, and film director.Roberto Bolaño Ávalos (] ; 28 April 1953 – 15 July 2003) was a Chilean novelist, short-story writer, poet and essayist.",
+    "score": 0.6083347797393799
+   },
+   {
+    "text": "Marcos Rodriguez Pandoja was raised by wolves",
+    "score": 0.4358288049697876
+   },
+   {
+    "text": "Kosaka insists that Pikotaro is another person promoted by him, but they are considered the same person.\"PPAP (Pen-Pineapple-Apple-Pen)\" (Japanese: ペンパイナッポーアッポーペン , Hepburn: Penpainappōappōpen ) is a single by Pikotaro, a fictional singer-songwriter created and portrayed by Japanese comedian Daimaou Kosaka.",
+    "score": 0.35621726512908936
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.9975910398643464,
+   "nli_contradiction": 0.987697184085846,
+   "neg_logprob": 0.1675892174243927,
+   "retrieval_gap": 0.3916652202606201
+  },
+  "contrib": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.47955178311760743,
+   "nli_contradiction": 0.4633994410955357,
+   "neg_logprob": 0.1930856553353101,
+   "retrieval_gap": 0.7863598930727986
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.013410806655883789,
+   "generation": 0.12616467475891113,
+   "verification": 0.6366753578186035,
+   "total": 0.7762508392333984
+  },
+  "benchmark": "HaluEval-QA"
+ },
+ {
+  "question": "The 1st Battle of Kharkov was named so by a German field army born in which year ?",
+  "answer": "1882.",
+  "h": 0.49735116766440113,
+  "threshold": 0.4699,
+  "flagged": true,
+  "samples": [
+   {
+    "text": "1916",
+    "logprob": -1.1085199117660522
+   },
+   {
+    "text": "1882.",
+    "logprob": -0.4707913100719452
+   },
+   {
+    "text": "1916.",
+    "logprob": -0.8580983877182007
+   },
+   {
+    "text": "1882.",
+    "logprob": -0.4707913100719452
+   },
+   {
+    "text": "1882.",
+    "logprob": -0.4707913100719452
+   }
+  ],
+  "labels": [
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "best": 1,
+  "entropy": 0.4181656600790517,
+  "entail": 0.012810807675123215,
+  "contra": 0.017347482964396477,
+  "logprob": -0.4707913100719452,
+  "retrieval": 0.7687730193138123,
+  "hits": [
+   {
+    "text": "The 1st Battle of Kharkov, so named by Wilhelm Keitel, was the 1941 tactical battle for the city of Kharkov (now \"Kharkiv\") (Ukrainian SSR) during the final phase of Operation \"Barbarossa\" between the German 6th Army of Army Group South and the Soviet Southwestern Front.Wilhelm Keitel (22 September 1882 – 16 October 1946) was a German field marshal who served as Chief of the Armed Forces High Command (\"Oberkommando der Wehrmacht\" or OKW) in Nazi Germany during World War II.",
+    "score": 0.7687730193138123
+   },
+   {
+    "text": "Émile Augustin Cyprien Driant (11 September 1855 – 22 February 1916) was a French writer, politician, and army officer. He was the first high-ranking casualty of the Battle of Verdun during World War I.The Battle of Verdun (\"Bataille de Verdun\", ] , \"Schlacht um Verdun\", ] ), fought from 21 February to 18 December 1916, was the largest and longest battle of the First World War on the Western Front between the German and French armies.",
+    "score": 0.4469767212867737
+   },
+   {
+    "text": "After the defeat of the Khwarezmian Empire in 1220, Genghis Khan gathered his forces in Persia and Armenia to return to the Mongolian steppes. Under the suggestion of Subutai, the Mongol army was split into two forces. Genghis Khan led the main army on a raid through Afghanistan and northern India towards Mongolia, while another 20,000 (two tumen) contingent marched through the Caucasus and into Russia under generals Jebe and Subutai. They pushed deep into Armenia and Azerbaijan. The Mongols destroyed the kingdom of Georgia, sacked the Genoese trade-fortress of Caffa in Crimea and overwintered near the Black Sea. Heading home, Subutai's forces attacked the allied forces of the Cuman–Kipchaks and the poorly coordinated 80,000 Kievan Rus' troops led by Mstislav the Bold of Halych and Mstisla",
+    "score": 0.39362457394599915
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.4181656600790517,
+   "nli_gap": 0.9871891923248768,
+   "nli_contradiction": 0.017347482964396477,
+   "neg_logprob": 0.4707913100719452,
+   "retrieval_gap": 0.23122698068618774
+  },
+  "contrib": {
+   "semantic_entropy": 0.5743007316346556,
+   "nli_gap": 0.4745515131312727,
+   "nli_contradiction": 0.00813894586280096,
+   "neg_logprob": 0.5424158548411464,
+   "retrieval_gap": 0.4642424560622098
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.01403498649597168,
+   "generation": 0.21120381355285645,
+   "verification": 1.4367084503173828,
+   "total": 1.661947250366211
+  },
+  "benchmark": "HaluEval-QA"
+ },
+ {
+  "question": "Crossing-over is the exchange of genetic material between which chromosomes?",
+  "answer": "homologous",
+  "h": 0.38513004191076733,
+  "threshold": 0.4699,
+  "flagged": false,
+  "samples": [
+   {
+    "text": "Chromosomes.",
+    "logprob": -0.6717059016227722
+   },
+   {
+    "text": "homologous.",
+    "logprob": -0.6025314927101135
+   },
+   {
+    "text": "homologous chromosomes.",
+    "logprob": -0.37829041481018066
+   },
+   {
+    "text": "homologous chromosomes",
+    "logprob": -0.35253146290779114
+   },
+   {
+    "text": "homologous",
+    "logprob": -0.23782497644424438
+   }
+  ],
+  "labels": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "best": 1,
+  "entropy": 0.31091750708257115,
+  "entail": 0.008356928825378418,
+  "contra": 0.005191070027649403,
+  "logprob": -0.23782497644424438,
+  "retrieval": 0.7876850366592407,
+  "hits": [
+   {
+    "text": "When homologous chromosomes form pairs during prophase I of meiosis I, crossing-over can occur. Crossing-over is the exchange of genetic material between homologous chromosomes. It results in new combinations of genes on each chromosome.",
+    "score": 0.7876850366592407
+   },
+   {
+    "text": "Many replication forks develop along a chromosome. This process continues until the replication forks meet, and the all of the DNA in a chromosome has been copied. Each new strand that has formed is complementary to the strand used as the template. Each resulting DNA molecule is identical to the original DNA molecule. During prophase of mitosis or prophase I of meiosis, these molecules of DNA condense into a chromosome made of two identical \"sister\" chromatids. This process ensures that cells that result from cell division have identical sets of genetic material, and that the DNA is an exact copy of the parent cell’s DNA.",
+    "score": 0.505122721195221
+   },
+   {
+    "text": "Telomere replication Unlike prokaryotic chromosomes, eukaryotic chromosomes are linear. As you’ve learned, the enzyme DNA pol can add nucleotides only in the 5' to 3' direction. In the leading strand, synthesis continues until the end of the chromosome is reached. On the lagging strand, DNA is synthesized in short stretches, each of which is initiated by a separate primer. When the replication fork reaches the end of the linear chromosome, there is no place for a primer to be made for the DNA fragment to be copied at the end of the chromosome. These ends thus remain unpaired, and over time these ends may get progressively shorter as cells continue to divide. The ends of the linear chromosomes are known as telomeres, which have repetitive sequences that code for no particular gene. In a way",
+    "score": 0.44337350130081177
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.31091750708257115,
+   "nli_gap": 0.9916430711746216,
+   "nli_contradiction": 0.005191070027649403,
+   "neg_logprob": 0.23782497644424438,
+   "retrieval_gap": 0.21231496334075928
+  },
+  "contrib": {
+   "semantic_entropy": 0.4270081664806911,
+   "nli_gap": 0.4766925363149566,
+   "nli_contradiction": 0.002435502488272197,
+   "neg_logprob": 0.27400683729881686,
+   "retrieval_gap": 0.42627214067999075
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.017657756805419922,
+   "generation": 0.23410320281982422,
+   "verification": 1.5293824672698975,
+   "total": 1.7811434268951416
+  },
+  "benchmark": "SciQ"
+ },
+ {
+  "question": "A diagram that represents feeding relationships is also called what?",
+  "answer": "A diagram that represents feeding relationships is called a food chain.",
+  "h": 0.34757888451485913,
+  "threshold": 0.4699,
+  "flagged": false,
+  "samples": [
+   {
+    "text": "A food web.",
+    "logprob": -1.1566314697265625
+   },
+   {
+    "text": "Food web.",
+    "logprob": -0.8536166548728943
+   },
+   {
+    "text": "A diagram that represents feeding relationships is called a food chain.",
+    "logprob": -0.35645318031311035
+   },
+   {
+    "text": "Food chain.",
+    "logprob": -0.7672290802001953
+   },
+   {
+    "text": "food web.",
+    "logprob": -0.9487316608428955
+   }
+  ],
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "best": 0,
+  "entropy": 0.0,
+  "entail": 0.0003295205533504486,
+  "contra": 0.00022341770818457007,
+  "logprob": -0.35645318031311035,
+  "retrieval": 0.7244619131088257,
+  "hits": [
+   {
+    "text": "Food chains and food webs are diagrams that represent feeding relationships. Essentially, they show who eats whom. In this way, they model how energy and matter move through ecosystems.",
+    "score": 0.7244619131088257
+   },
+   {
+    "text": "Predation is another mechanism in which species interact with each other. Predation is when a predator organism feeds on another living organism or organisms, known as prey . The predator always lowers the prey’s fitness . It does this by keeping the prey from surviving, reproducing, or both. Predator-prey relationships are essential to maintaining the balance of organisms in an ecosystem. Examples of predator-prey relationships include the lion and zebra, the bear and fish, and the fox and rabbit.",
+    "score": 0.4673003554344177
+   },
+   {
+    "text": "Each food chain or food web has organisms at different trophic levels. A trophic level is a feeding position in a food chain or web. The trophic levels are identified in the food web in Figure above . All food chains and webs have at least two or three trophic levels, but they rarely have more than four trophic levels. The trophic levels are:.",
+    "score": 0.4620991349220276
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.9996704794466496,
+   "nli_contradiction": 0.00022341770818457007,
+   "neg_logprob": 0.35645318031311035,
+   "retrieval_gap": 0.2755380868911743
+  },
+  "contrib": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.4805513900905353,
+   "nli_contradiction": 0.00010482123749233731,
+   "neg_logprob": 0.41068272156687513,
+   "retrieval_gap": 0.5532074060623773
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.012038946151733398,
+   "generation": 0.3277616500854492,
+   "verification": 1.3405427932739258,
+   "total": 1.6803433895111084
+  },
+  "benchmark": "SciQ"
+ },
+ {
+  "question": "Who appointed Samuel Phillips to man the tiger team to find answers?",
+  "answer": "George Mueller.",
+  "h": 0.4157086309882723,
+  "threshold": 0.4699,
+  "flagged": false,
+  "samples": [
+   {
+    "text": "George Mueller.",
+    "logprob": -0.25938794016838074
+   },
+   {
+    "text": "Samuel Phillips was appointed by George Mueller.",
+    "logprob": -0.33076369762420654
+   },
+   {
+    "text": "George Mueller.",
+    "logprob": -0.25938794016838074
+   },
+   {
+    "text": "George Mueller.",
+    "logprob": -0.25938794016838074
+   },
+   {
+    "text": "George Mueller.",
+    "logprob": -0.25938794016838074
+   }
+  ],
+  "labels": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "best": 0,
+  "entropy": 0.0,
+  "entail": 0.13708649575710297,
+  "contra": 0.037029266357421875,
+  "logprob": -0.25938794016838074,
+  "retrieval": 0.500533938407898,
+  "hits": [
+   {
+    "text": "The problems with North American were severe enough in late 1965 to cause Manned Space Flight Administrator George Mueller to appoint program director Samuel Phillips to head a \"tiger team\" to investigate North American's problems and identify corrections. Phillips documented his findings in a December 19 letter to NAA president Lee Atwood, with a strongly worded letter by Mueller, and also gave a presentation of the results to Mueller and Deputy Administrator Robert Seamans. Meanwhile, Grumman was also encountering problems with the Lunar Module, eliminating hopes it would be ready for manned flight in 1967, not long after the first manned CSM flights.",
+    "score": 0.500533938407898
+   },
+   {
+    "text": "Based on his industry experience on Air Force missile projects, Mueller realized some skilled managers could be found among high-ranking officers in the United States Air Force, so he got Webb's permission to recruit General Samuel C. Phillips, who gained a reputation for his effective management of the Minuteman program, as OMSF program controller. Phillips' superior officer Bernard A. Schriever agreed to loan Phillips to NASA, along with a staff of officers under him, on the condition that Phillips be made Apollo Program Director. Mueller agreed, and Phillips managed Apollo from January 1964, until it achieved the first manned landing in July 1969, after which he returned to Air Force duty.",
+    "score": 0.4545488655567169
+   },
+   {
+    "text": "Raphael Elkan Samuel (26 December 19349 December 1996) was a British Marxist historian, described by Stuart Hall as \"one of the most outstanding, original intellectuals of his generation\".Stuart McPhail Hall, FBA (3 February 1932 – 10 February 2014) was a Jamaican-born cultural theorist, political activist and sociologist who lived and worked in the United Kingdom from 1951.",
+    "score": 0.37366026639938354
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.862913504242897,
+   "nli_contradiction": 0.037029266357421875,
+   "neg_logprob": 0.25938794016838074,
+   "retrieval_gap": 0.49946606159210205
+  },
+  "contrib": {
+   "semantic_entropy": 0.0,
+   "nli_gap": 0.4148109727330901,
+   "nli_contradiction": 0.01737307912858807,
+   "neg_logprob": 0.2988503149737737,
+   "retrieval_gap": 1.0027953937950083
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.012785196304321289,
+   "generation": 0.3417930603027344,
+   "verification": 1.3852529525756836,
+   "total": 1.7398312091827393
+  },
+  "benchmark": "SQuAD"
+ },
+ {
+  "question": "Invertebrates do not generate what type of cells that are a part of the vertebrate adaptive immune system?",
+  "answer": "Antigens.",
+  "h": 0.554904856004949,
+  "threshold": 0.4699,
+  "flagged": true,
+  "samples": [
+   {
+    "text": "Antigens.",
+    "logprob": -0.41314905881881714
+   },
+   {
+    "text": "Antibody.",
+    "logprob": -0.9861657619476318
+   },
+   {
+    "text": "Lymphocytes.",
+    "logprob": -0.4972952604293823
+   },
+   {
+    "text": "Antigens.",
+    "logprob": -0.41314905881881714
+   },
+   {
+    "text": "antigens",
+    "logprob": -1.0918391942977905
+   }
+  ],
+  "labels": [
+   0,
+   1,
+   2,
+   0,
+   0
+  ],
+  "best": 0,
+  "entropy": 0.5904362833084089,
+  "entail": 0.003931768704205751,
+  "contra": 0.0006924078334122896,
+  "logprob": -0.41314905881881714,
+  "retrieval": 0.7366629838943481,
+  "hits": [
+   {
+    "text": "It is likely that a multicomponent, adaptive immune system arose with the first vertebrates, as invertebrates do not generate lymphocytes or an antibody-based humoral response. Many species, however, utilize mechanisms that appear to be precursors of these aspects of vertebrate immunity. Immune systems appear even in the structurally most simple forms of life, with bacteria using a unique defense mechanism, called the restriction modification system to protect themselves from viral pathogens, called bacteriophages. Prokaryotes also possess acquired immunity, through a system that uses CRISPR sequences to retain fragments of the genomes of phage that they have come into contact with in the past, which allows them to block virus replication through a form of RNA interference. Offensive eleme",
+    "score": 0.7366629838943481
+   },
+   {
+    "text": "Both innate and adaptive immunity depend on the ability of the immune system to distinguish between self and non-self molecules. In immunology, self molecules are those components of an organism's body that can be distinguished from foreign substances by the immune system. Conversely, non-self molecules are those recognized as foreign molecules. One class of non-self molecules are called antigens (short for antibody generators) and are defined as substances that bind to specific immune receptors and elicit an immune response.",
+    "score": 0.5051733255386353
+   },
+   {
+    "text": "Gamma delta T cells (γδ T cells) possess an alternative T cell receptor (TCR) as opposed to CD4+ and CD8+ (αβ) T cells and share the characteristics of helper T cells, cytotoxic T cells and NK cells. The conditions that produce responses from γδ T cells are not fully understood. Like other 'unconventional' T cell subsets bearing invariant TCRs, such as CD1d-restricted Natural Killer T cells, γδ T cells straddle the border between innate and adaptive immunity. On one hand, γδ T cells are a component of adaptive immunity as they rearrange TCR genes to produce receptor diversity and can also develop a memory phenotype. On the other hand, the various subsets are also part of the innate immune system, as restricted TCR or NK receptors may be used as pattern recognition receptors. For example, l",
+    "score": 0.502282440662384
+   }
+  ],
+  "feats": {
+   "semantic_entropy": 0.5904362833084089,
+   "nli_gap": 0.9960682312957942,
+   "nli_contradiction": 0.0006924078334122896,
+   "neg_logprob": 0.41314905881881714,
+   "retrieval_gap": 0.26333701610565186
+  },
+  "contrib": {
+   "semantic_entropy": 0.8108939156399486,
+   "nli_gap": 0.478819754124549,
+   "nli_contradiction": 0.000324858072072359,
+   "neg_logprob": 0.4760041129089183,
+   "retrieval_gap": 0.5287108916363764
+  },
+  "intercept": -2.074244929996343,
+  "timings": {
+   "retrieval": 0.026075363159179688,
+   "generation": 0.23870062828063965,
+   "verification": 1.9866132736206055,
+   "total": 2.251389265060425
+  },
+  "benchmark": "SQuAD"
+ }
+]

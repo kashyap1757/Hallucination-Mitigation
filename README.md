@@ -10,6 +10,7 @@
 > **Paper:** *"Demystifying Machine Imagination: A Comprehensive Review of Hallucination Control in Large Language Models"*
 > **Author:** Kashyap Barad et al.
 > **Project page:** [kashyap1757.github.io/Hallucination-Mitigation](https://kashyap1757.github.io/Hallucination-Mitigation/)
+> **▶ Live demo:** [try it in your browser](https://kashyap1757.github.io/Hallucination-Mitigation/demo/). The real pipeline (MiniLM retrieval, Llama-3.2-1B, DeBERTa NLI, fitted H-score) runs client-side with transformers.js and WebGPU, so there is no server and nothing to install.
 
 ---
 

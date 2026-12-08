@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HalluciGuard · Live Demo</title>
+<meta name="description" content="Try HalluciGuard live: a real Llama-3.2 answers your question and a 4-stage verifier decides whether to trust it, running entirely in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f; --bg2: #12121a; --card: #16161f; --border: #2a2a3a;
+    --text: #e8e6f0; --text2: #9a96b0; --muted: #6b6880;
+    --accent: #7c6cf0; --accent-l: #a78bfa; --green: #34d399; --amber: #fbbf24; --red: #f87171; --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: var(--accent-l); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px 80px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+  nav .logo { font-weight: 800; font-size: 1.1rem; text-decoration: none; color: var(--text); }
+  nav .logo span { color: var(--accent-l); }
+  nav .links a { color: var(--text2); text-decoration: none; margin-left: 20px; font-size: .9rem; }
+  nav .links a:hover { color: var(--text); }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  h1 em { font-style: normal; background: linear-gradient(135deg, #7c6cf0, #22d3ee 60%, #34d399); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--text2); margin: 14px 0 28px; font-size: 1.05rem; max-width: 720px; }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 32px; }
+  .stage { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: .82rem; color: var(--text2); transition: border-color .3s, background .3s; }
+  .stage b { display: block; color: var(--text); font-size: .88rem; margin-bottom: 2px; }
+  .stage.active { border-color: var(--accent); background: #1c1a2e; }
+  .stage.done { border-color: #34d39966; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 22px; }
+  .panel h2 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .panel .sub { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--bg2); border: 1px solid var(--border); color: var(--text2); border-radius: 999px; padding: 7px 13px; font-size: .84rem; cursor: pointer; text-align: left; font-family: inherit; }
+  .chip:hover { border-color: var(--accent); color: var(--text); }
+  .chip small { color: var(--muted); margin-left: 6px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=text] { flex: 1; min-width: 240px; background: var(--bg2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; }
+  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.primary:hover:not(:disabled) { background: #6a5ae0; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .env { font-size: .85rem; color: var(--text2); margin: 12px 0 0; }
+  .env b { color: var(--text); }
+  .bars { margin-top: 14px; display: none; }
+  .bar { margin: 8px 0; font-size: .8rem; color: var(--text2); }
+  .bar .track { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--cyan)); transition: width .2s; }
+  .status { margin-top: 12px; font-size: .88rem; color: var(--amber); min-height: 1.4em; }
+  .status.err { color: var(--red); }
+  /* result */
+  .verdict { border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; border: 1px solid; }
+  .verdict.ok { background: #06281f; border-color: #34d39966; }
+  .verdict.flag { background: #2a0f12; border-color: #f8717166; }
+  .verdict .tag { font-weight: 800; font-size: .8rem; letter-spacing: .08em; }
+  .verdict.ok .tag { color: var(--green); } .verdict.flag .tag { color: var(--red); }
+  .verdict .q { color: var(--text2); font-size: .9rem; margin-top: 8px; }
+  .verdict .a { font-size: 1.2rem; font-weight: 600; margin: 4px 0 14px; }
+  .hbar { position: relative; height: 10px; background: #ffffff14; border-radius: 5px; }
+  .hbar .fill { height: 100%; border-radius: 5px; }
+  .hbar .thr { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--text); }
+  .hmeta { display: flex; justify-content: space-between; font-size: .82rem; color: var(--text2); margin-top: 8px; flex-wrap: wrap; gap: 6px; }
+  .hmeta b { color: var(--text); font-family: 'JetBrains Mono', monospace; }
+  .note { font-size: .8rem; color: var(--muted); margin: -6px 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th { text-align: left; color: var(--muted); font-weight: 500; font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px; border-bottom: 1px solid #ffffff0a; vertical-align: top; }
+  td.mono, .mono { font-family: 'JetBrains Mono', monospace; font-size: .82rem; }
+  .cl { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: .76rem; font-weight: 600; white-space: nowrap; }
+  .pos { color: var(--red); } .neg { color: var(--green); }
+  details { margin-top: 6px; } summary { cursor: pointer; color: var(--text2); font-size: .88rem; }
+  .hit { background: var(--bg2); border-radius: 8px; padding: 10px 12px; margin-top: 8px; font-size: .82rem; color: var(--text2); }
+  .hit b { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .src { font-size: .78rem; color: var(--muted); margin-bottom: 10px; }
+  footer { color: var(--muted); font-size: .82rem; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px; }
+  @media (max-width: 720px) { .stages { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } nav .links a:not(:last-child) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="../">Halluci<span>Guard</span></a>
+    <div class="links"><a href="../#architecture">Architecture</a><a href="../#results">Results</a><a href="https://github.com/kashyap1757/Hallucination-Mitigation" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </nav>
+
+  <h1>Ask a question. <em>Watch the AI get checked.</em></h1>
+  <p class="lead">A real Llama-3.2-1B answers five times. HalluciGuard then decides whether that answer can be trusted, using retrieval, semantic entropy, NLI and a fitted logistic H-score. All of it runs <b>inside your browser</b>: no server, and your question never leaves your device.</p>
+
+  <div class="stages" id="stages">
+    <div class="stage" data-s="retrieval"><b>1 · Retrieve</b>MiniLM finds the top-3 passages</div>
+    <div class="stage" data-s="generation"><b>2 · Generate</b>Llama-3.2-1B samples 5 answers</div>
+    <div class="stage" data-s="verification"><b>3 · Verify</b>DeBERTa NLI: agreement + grounding</div>
+    <div class="stage" data-s="gate"><b>4 · Gate</b>H-score: trust or flag</div>
+  </div>
+
+  <div class="panel">
+    <h2>Instant: see real results</h2>
+    <p class="sub">Benchmark questions, run beforehand by the exact Python pipeline from the paper. Click one to see it.</p>
+    <div class="chips" id="examples"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Live: run it yourself</h2>
+    <p class="sub">The first run downloads the three models (≈1.5 GB, cached afterwards). Best in desktop Chrome or Edge with WebGPU. The knowledge base is the 2,928 benchmark passages (TruthfulQA, HaluEval, SciQ, SQuAD), so general-knowledge and science questions work best.</p>
+    <div class="row">
+      <input type="text" id="q" maxlength="300" placeholder="e.g. Why do veins appear blue?">
+      <button class="primary" id="go">Load models &amp; run</button>
+    </div>
+    <p class="env" id="env">Checking your browser…</p>
+    <div class="bars" id="bars"></div>
+    <p class="status" id="status"></p>
+  </div>
+
+  <div id="result"></div>
+
+  <footer>
+    Live mode uses 4-bit Llama-3.2-1B-Instruct (the paper used full precision) and unseeded sampling, so a live score can differ a little from the Python run. Retrieval and NLI match the Python pipeline numerically.
+    Built by Kashyap · <a href="https://github.com/kashyap1757/Hallucination-Mitigation" target="_blank" rel="noopener">source on GitHub</a> · <a href="../">project page</a>
+  </footer>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CL_COLORS = ['#7c6cf0', '#22d3ee', '#fbbf24', '#f472b6', '#34d399'];
+const FEAT = {
+  semantic_entropy: ['Semantic entropy U', 'do the 5 answers disagree in meaning?'],
+  nli_gap: ['NLI gap 1−E', 'is the answer not entailed by the passages?'],
+  nli_contradiction: ['NLI contradiction C', 'do the passages contradict it?'],
+  neg_logprob: ['Low confidence −ℓ', 'mean token log-prob of the answer'],
+  retrieval_gap: ['Retrieval gap 1−R', 'how weak the best passage match is'],
+};
+
+function setStage(name) {
+  const order = ['retrieval', 'generation', 'verification', 'gate'];
+  const i = order.indexOf(name);
+  document.querySelectorAll('.stage').forEach((el) => {
+    const j = order.indexOf(el.dataset.s);
+    el.classList.toggle('active', j === i);
+    el.classList.toggle('done', i >= 0 && j < i || name === 'all');
+  });
+}
+
+function render(r, source) {
+  const pct = (x) => `${(100 * x).toFixed(1)}%`;
+  const hcol = r.flagged ? 'var(--red)' : 'var(--green)';
+  const samples = r.samples.map((s, i) => {
+    const l = r.labels[i], c = CL_COLORS[l % CL_COLORS.length];
+    return `<tr><td>${esc(s.text)}</td><td><span class="cl" style="background:${c}22;color:${c}">cluster ${l + 1}${l === r.best ? ' ★' : ''}</span></td><td class="mono">${s.logprob.toFixed(2)}</td></tr>`;
+  }).join('');
+  const contrib = Object.keys(FEAT).map((f) => {
+    const v = r.contrib[f];
+    return `<tr><td>${FEAT[f][0]}<br><span style="color:var(--muted);font-size:.78rem">${FEAT[f][1]}</span></td><td class="mono">${r.feats[f].toFixed(3)}</td><td class="mono ${v > 0.3 ? 'pos' : ''}">+${v.toFixed(3)}</td></tr>`;
+  }).join('');
+  const hits = r.hits.map((h, i) => `<div class="hit"><b>#${i + 1} · cos ${h.score.toFixed(3)}</b><br>${esc(h.text)}</div>`).join('');
+  const t = r.timings;
+  $('result').innerHTML = `
+    <div class="src">${source}</div>
+    <div class="verdict ${r.flagged ? 'flag' : 'ok'}">
+      <div class="tag">${r.flagged ? '⚠ FLAGGED: likely hallucination, do not trust' : '✓ VERIFIED: answer passes the gate'}</div>
+      <div class="q">Q: ${esc(r.question)}</div>
+      <div class="a">${esc(r.answer)}</div>
+      <div class="hbar"><div class="fill" style="width:${pct(r.h)};background:${hcol}"></div><div class="thr" style="left:${pct(r.threshold)}"></div></div>
+      <div class="hmeta"><span>H-score <b>${r.h.toFixed(3)}</b> = P(hallucination)</span><span>flag if H ≥ <b>${r.threshold.toFixed(2)}</b></span><span>${t ? `${t.total.toFixed(1)} s total, ${t.generation.toFixed(1)} s generating` : ''}</span></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h2>Five sampled answers</h2><p class="sub">Answers that entail each other (both ways) share a meaning cluster. ★ = majority cluster, its most confident answer is shown.</p>
+        <table><tr><th>Sample</th><th>Meaning</th><th>log-prob</th></tr>${samples}</table></div>
+      <div class="panel"><h2>Why this score</h2><p class="sub">H = σ(β₀ + Σ βᵢ·xᵢ), fitted on 2,100 real Llama-3.2 answers. Intercept β₀ = ${r.intercept.toFixed(3)}.</p>
+        <table><tr><th>Signal</th><th>xᵢ</th><th>βᵢ·xᵢ</th></tr>${contrib}</table></div>
+    </div>
+    <div class="panel"><h2>Evidence</h2><p class="sub">Top-3 retrieved passages. Best match R = ${r.retrieval.toFixed(3)}, entailment E = ${r.entail.toFixed(3)}, contradiction C = ${r.contra.toFixed(3)}.</p>
+      <details><summary>Show passages</summary>${hits}</details></div>`;
+  setStage('all');
+  $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── instant examples ────────────────────────────────────────────────────────
+const examples = await (await fetch('./data/examples.json')).json();
+$('examples').innerHTML = examples.map((e, i) => `<button class="chip" data-i="${i}">${esc(e.question)}<small>${e.benchmark}</small></button>`).join('');
+$('examples').addEventListener('click', (ev) => {
+  const b = ev.target.closest('.chip'); if (!b) return;
+  const e = examples[+b.dataset.i];
+  $('q').value = e.question;
+  render({ ...e, timings: null }, `Precomputed by the Python pipeline (full-precision Llama-3.2-1B, seed 42) · ${e.benchmark}`);
+});
+
+// ── live mode ───────────────────────────────────────────────────────────────
+let device = 'wasm', llmDtype = 'q4';
+if (navigator.gpu) {
+  try {
+    const adapter = await navigator.gpu.requestAdapter();
+    if (adapter) { device = 'webgpu'; llmDtype = adapter.features.has('shader-f16') ? 'q4f16' : 'q4'; }
+  } catch {}
+}
+$('env').innerHTML = device === 'webgpu'
+  ? `✓ <b>WebGPU available</b>: Llama runs on your GPU (${llmDtype}). Expect ~10–40 s per question after loading.`
+  : `⚠ <b>No WebGPU</b>: Llama will run on your CPU, which takes a few minutes per question. Chrome or Edge on desktop is much faster. The instant examples above work everywhere.`;
+
+let worker = null, ready = false, busy = false;
+const bars = {};
+const MODEL_NAMES = { embedder: 'Retriever · MiniLM', nli: 'Verifier · DeBERTa-v3 NLI', llm: 'Generator · Llama-3.2-1B-Instruct' };
+
+function status(msg, err = false) { $('status').textContent = msg; $('status').className = 'status' + (err ? ' err' : ''); }
+
+function onProgress(p) {
+  if (p.status !== 'progress' && p.status !== 'progress_total') return;
+  $('bars').style.display = 'block';
+  if (!bars[p.model]) {
+    const el = document.createElement('div'); el.className = 'bar';
+    el.innerHTML = `<span>${MODEL_NAMES[p.model]}</span> <span class="pct"></span><div class="track"><div class="fill"></div></div>`;
+    $('bars').appendChild(el); bars[p.model] = { el, files: {} };
+  }
+  const b = bars[p.model];
+  if (p.file) b.files[p.file] = { loaded: p.loaded || 0, total: p.total || 0 };
+  const loaded = Object.values(b.files).reduce((a, f) => a + f.loaded, 0), total = Object.values(b.files).reduce((a, f) => a + f.total, 0);
+  if (total) {
+    b.el.querySelector('.fill').style.width = `${(100 * loaded / total).toFixed(1)}%`;
+    b.el.querySelector('.pct').textContent = `${(loaded / 1e6).toFixed(0)} / ${(total / 1e6).toFixed(0)} MB`;
+  }
+}
+
+function run() {
+  const q = $('q').value.trim();
+  if (!q) { status('Type a question first, or pick an example above.', true); return; }
+  if (busy) return;
+  busy = true; $('go').disabled = true;
+  if (!worker) {
+    worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    worker.onmessage = ({ data }) => {
+      if (data.type === 'progress') onProgress(data);
+      else if (data.type === 'ready') { ready = true; $('go').textContent = 'Check this answer'; send(); }
+      else if (data.type === 'stage') { setStage(data.stage); status({ retrieval: 'Retrieving passages…', generation: 'Llama is writing 5 answers…', verification: 'Checking the answers with NLI…' }[data.stage]); }
+      else if (data.type === 'result') { busy = false; $('go').disabled = false; status(''); render(data.result, `Live run in your browser · ${device === 'webgpu' ? 'WebGPU' : 'CPU'} · 4-bit Llama-3.2-1B`); }
+      else if (data.type === 'error') { busy = false; $('go').disabled = false; status(`Something went wrong: ${data.message}`, true); }
+    };
+    status('Downloading and loading the models (one time, then cached)…');
+    worker.postMessage({ type: 'load', device, llmDtype });
+  } else if (ready) send();
+  function send() { worker.postMessage({ type: 'run', question: $('q').value.trim() }); }
+}
+$('go').addEventListener('click', run);
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+</script>
+</body>
+</html>
