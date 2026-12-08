@@ -21,6 +21,22 @@ HalluciGuard is a **4-stage hybrid pipeline** that detects and mitigates halluci
 Query ─► [1. RAG Retrieval] ─► [2. Multi-Sample LLM] ─► [3. Uncertainty + NLI] ─► [4. Gate] ─► ✅ VERIFIED / ⚠️ FLAGGED
 ```
 
+### ⚡ Results at a glance
+
+Real LLM (Llama-3.2-1B-Instruct), **3000 questions** from TruthfulQA, HaluEval, SciQ and SQuAD, scored on 900 held-out questions:
+
+| | |
+|---|---|
+| 📈 **Accuracy 28.3% → 80.1%** | Closed-book model vs. the answers HalluciGuard lets through |
+| 🎯 **AUROC 0.752** | Hallucination detection with a learned 5-feature H-score, **+0.050 over a hand-tuned formula** (95% CI +0.028 to +0.072) |
+| 🔍 **91.7% judge agreement** | The automatic correctness judge, checked against a manual audit |
+
+The trade-off: to reach 80.1% the gate flags 46% of answers for review. Raising the threshold flags fewer at a lower verified accuracy.
+
+**What I built:** a 4-stage pipeline (retrieval, multi-sample generation, semantic-entropy + NLI verification, a calibrated gate), an evaluation harness over 4 benchmarks with bootstrap confidence intervals, a FastAPI service and a Streamlit dashboard, plus the accompanying IEEE-format review paper.
+
+> Also see **[AgentForge](https://github.com/kashyap1757/AgentForge)**: distilling tool-use from a 7B teacher agent into a 1.5B student with QLoRA.
+
 ## 🏗️ Architecture
 
 | Stage | Paper Section | Technique | **Real-LLM evaluation** (`run_benchmark_eval.py`) | Prototype (`pipeline.py`, API, dashboard) |
@@ -250,4 +266,4 @@ python tests/test_api.py      # in another terminal, with the API running
 
 ---
 
-**MIT-ADT University** · 2nd Semester Mini Project · [Kashyap Barad](https://github.com/kashyap1757)
+**MIT-ADT University** · 2nd Semester Mini Project · [Kashyap Barad](https://github.com/kashyap1757) · open to **AI/ML internships** · see also [AgentForge](https://github.com/kashyap1757/AgentForge)
